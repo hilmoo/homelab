@@ -11,7 +11,7 @@ spec:
   chart:
     spec:
       chart: opentelemetry-collector
-      version: 0.183.2
+      version: 0.184.3
       interval: 2h
       sourceRef:
         kind: HelmRepository

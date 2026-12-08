@@ -32,7 +32,7 @@ spec:
 
       containers:
         - name: adguard-dns
-          image: adguard/adguardhome:v1.0.1
+          image: adguard/adguardhome:v1.0.2
           volumeMounts:
             - name: config-volume
               mountPath: /opt/adguardhome/work

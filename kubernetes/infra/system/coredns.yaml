@@ -52,6 +52,7 @@ metadata:
   name: coredns
   namespace: kube-system
 data:
+  NodeHosts: ""
   Corefile: |
     .:53 {
         errors

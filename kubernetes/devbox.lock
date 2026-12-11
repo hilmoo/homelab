@@ -168,51 +168,41 @@
         }
       }
     },
-    "k9s@0.51.0": {
-      "last_modified": "2026-08-27T07:16:00Z",
-      "resolved": "github:NixOS/nixpkgs/c27cdad491a991b11ed731760aa2ef8db0cb0410#k9s",
+    "k9s@0.60.0": {
+      "last_modified": "2026-12-08T14:15:20Z",
+      "resolved": "github:NixOS/nixpkgs/9215894a320ddc5c43b6bae70a5aee66b7fe061a#k9s",
       "source": "devbox-search",
-      "version": "0.51.0",
+      "version": "0.60.0",
       "systems": {
         "aarch64-darwin": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/s5djwfccraagv2s90hjbjjl7p58a9yn5-k9s-0.51.0",
+              "path": "/nix/store/fkciicdd3wkgnpk3mhfbbsakyq661mid-k9s-0.60.0",
               "default": true
             }
           ],
-          "store_path": "/nix/store/s5djwfccraagv2s90hjbjjl7p58a9yn5-k9s-0.51.0"
+          "store_path": "/nix/store/fkciicdd3wkgnpk3mhfbbsakyq661mid-k9s-0.60.0"
         },
         "aarch64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/6mgqv0i5qvxbdnl3a4fmr30cjvfvdasx-k9s-0.51.0",
+              "path": "/nix/store/a6h8nl7qb9lfi7ypzyz755i0j9f8y5fj-k9s-0.60.0",
               "default": true
             }
           ],
-          "store_path": "/nix/store/6mgqv0i5qvxbdnl3a4fmr30cjvfvdasx-k9s-0.51.0"
-        },
-        "x86_64-darwin": {
-          "outputs": [
-            {
-              "name": "out",
-              "path": "/nix/store/b8x9cy329sqgznfv0im37nddbsphjx2m-k9s-0.51.0",
-              "default": true
-            }
-          ],
-          "store_path": "/nix/store/b8x9cy329sqgznfv0im37nddbsphjx2m-k9s-0.51.0"
+          "store_path": "/nix/store/a6h8nl7qb9lfi7ypzyz755i0j9f8y5fj-k9s-0.60.0"
         },
         "x86_64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/4y38k56lxqb7qfkiv02l6njl48pgrns1-k9s-0.51.0",
+              "path": "/nix/store/ydg54b2n8c44pmy76ix21fzv6x7fc8jp-k9s-0.60.0",
               "default": true
             }
           ],
-          "store_path": "/nix/store/4y38k56lxqb7qfkiv02l6njl48pgrns1-k9s-0.51.0"
+          "store_path": "/nix/store/ydg54b2n8c44pmy76ix21fzv6x7fc8jp-k9s-0.60.0"
         }
       }
     },

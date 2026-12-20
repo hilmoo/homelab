@@ -1,0 +1,89 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: &app vaultwarden-backup-agent
+  labels:
+    app.kubernetes.io/name: *app
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate # never run two agents on one state dir
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: *app
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: *app
+    spec:
+      nodeSelector:
+        type: agent-b
+
+      tolerations:
+        - key: "manual"
+          operator: "Equal"
+          value: "true"
+          effect: "NoSchedule"
+
+      initContainers:
+        - name: fix-perms
+          image: busybox:1.37
+          command:
+            - sh
+            - -c
+            - chown 2025:2025 /state /staging /restore && chmod 700 /state
+          volumeMounts:
+            - { name: state, mountPath: /state }
+            - { name: staging, mountPath: /staging }
+            - { name: restore, mountPath: /restore }
+
+      containers:
+        - name: agent
+          image: ghcr.io/hilmoo/backuperrr-agent:0.0.1
+          args: ["run"]
+
+          # same uid as vaultwarden so it can read everything
+          securityContext:
+            runAsUser: 2025
+            runAsGroup: 2025
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+
+          envFrom:
+            - secretRef:
+                name: vaultwarden-backup-secrets
+
+          resources:
+            requests:
+              cpu: 10m
+              memory: 64Mi
+            limits:
+              memory: 512Mi # restic needs headroom during backup
+
+          volumeMounts:
+            - { name: data, mountPath: /data, readOnly: true }
+            - { name: state, mountPath: /state }
+            - { name: staging, mountPath: /staging }
+            - { name: restore, mountPath: /restore }
+            - { name: config, mountPath: /etc/backup-agent/agent.yaml, subPath: agent.yaml }
+
+      volumes:
+        - name: data
+          hostPath:
+            path: /opt/data/vaultwarden
+            type: Directory
+        - name: state
+          hostPath:
+            path: /opt/data/vaultwarden-backup/state
+            type: DirectoryOrCreate
+        - name: staging
+          hostPath:
+            path: /opt/data/vaultwarden-backup/staging
+            type: DirectoryOrCreate
+        - name: restore
+          hostPath:
+            path: /opt/data/vaultwarden-backup/restore
+            type: DirectoryOrCreate
+        - name: config
+          configMap:
+            name: backup-agent-config

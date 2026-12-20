@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: backup-agent-config
+data:
+  agent.yaml: |
+    schedule: "0 */6 * * *"
+    restore_dir: /restore
+    sources:
+      - name: vault
+        driver: vaultwarden
+        vaultwarden:
+          data_folder: /data

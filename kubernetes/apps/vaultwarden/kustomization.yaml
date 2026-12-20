@@ -3,3 +3,4 @@ kind: Kustomization
 resources:
   - home-deps.yaml
   - home.yaml
+  - home-backup.yaml

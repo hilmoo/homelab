@@ -182,8 +182,8 @@ spec:
               - key: NodeHosts
                 path: NodeHosts
         - name: custom-config-volume
-          configMap:
-            name: coredns-custom
+          secret:
+            secretName: coredns-custom
             optional: true
 ---
 apiVersion: v1

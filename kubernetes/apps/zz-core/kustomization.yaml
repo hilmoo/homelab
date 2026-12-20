@@ -7,6 +7,7 @@ resources:
   - ../forgejo/core
   - ../gatus/core
   - ../keycloak/core
+  - ../otel/core
   - ../outline/core
   - ../podinfo/core
   - ../rook-ceph/core

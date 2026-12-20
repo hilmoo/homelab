@@ -7,6 +7,7 @@ resources:
   - forgejo
   - gatus
   - keycloak
+  - otel
   - outline
   - podinfo
   - rook-ceph

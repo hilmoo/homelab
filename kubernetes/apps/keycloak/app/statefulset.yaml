@@ -43,7 +43,7 @@ spec:
 
       containers:
         - name: keycloak
-          image: quay.io/keycloak/keycloak:26.8.3
+          image: quay.io/keycloak/keycloak:26.8.4
           args: ["start"]
           env:
             # In a production environment, add a TLS certificate to Keycloak to either end-to-end encrypt the traffic between

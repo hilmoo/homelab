@@ -10,7 +10,7 @@ spec:
   chart:
     spec:
       chart: podinfo
-      version: 7.0.0
+      version: 7.1.0
       interval: 2h
       sourceRef:
         kind: HelmRepository
